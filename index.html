@@ -63,35 +63,43 @@
         .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, rgba(26, 26, 46, 0.98) 100%); backdrop-filter: blur(10px); padding: 16px 24px 24px; z-index: 100; border-top: 1px solid rgba(255, 215, 0, 0.2); display: flex; justify-content: center; }
         .sticky-btn { background: linear-gradient(135deg, var(--accent), var(--warm)); color: var(--primary); padding: 16px 48px; border-radius: 50px; font-size: 16px; font-weight: 700; text-decoration: none; }
         footer { text-align: center; padding: 40px 24px; background: var(--secondary); border-top: 1px solid rgba(255, 215, 0, 0.1); }
-        @media (min-width: 768px) { .hero h1 { font-size: 42px; } .features-grid, .special-grid { grid-template-columns: repeat(2, 1fr); } }
+       /* Perbaikan Container Tombol */
 .cta-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            max-width: 320px;
-            margin: 0 auto;
-        }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
 
-        .whatsapp-btn {
-            background: #25D366;
-            color: white;
-            padding: 22px 32px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
-            transition: all 0.3s ease;
-        }
+/* Responsivitas pada Tablet & Desktop */
+@media (min-width: 768px) {
+    .hero h1 { 
+        font-size: 42px; 
+    }
+    
+    .features-grid, .special-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
 
-        .whatsapp-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
-        }
+    /* Membuat tombol berjejer menyamping di layar lebar */
+    .cta-buttons {
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .cta-button, .whatsapp-btn {
+        min-width: 280px; /* Menyamakan lebar tombol agar simetris */
+        justify-content: center;
+    }
+}
+
+/* Perbaikan khusus untuk Sticky CTA agar tidak menutupi konten paling bawah */
+.cta-section {
+    padding-bottom: 160px; /* Tambah padding bawah agar tidak tertutup sticky btn */
+}
+
     </style>
 </head>
 <body>
